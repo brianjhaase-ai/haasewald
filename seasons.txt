@@ -1,0 +1,55 @@
+# Indiana hunting and trapping seasons for Haasewald (Hunting tab, "Seasons open today").
+#
+# This file is bundled in the app AND published on the website (tools/build_web.py copies it to
+# https://brianjhaase-ai.github.io/haasewald/seasons.txt). Phones download it when they have a
+# signal and keep it, so new dates reach every phone without an app update.
+#
+# UPDATE IT EVERY YEAR from the Indiana DNR's "Hunting & Trapping Seasons" table and its migratory
+# game bird page (see CLAUDE.md, "Yearly season update"). Then raise "version". The unit tests
+# (HuntingSeasonsTest) read this file, so a mistake fails the build instead of reaching the phones.
+#
+# Format: "key: value" lines, then one season per line:
+#   GROUP | name | yyyymmdd-yyyymmdd[, more ranges] | note (optional)
+# GROUP is one of DEER, TURKEY, SMALL_GAME, BIRDS, FURBEARERS, OTHER.
+# Waterfowl use the Central Zone (the land is north of US 50); quail use south of I-74.
+# Lines starting with # are ignored.
+
+version: 2026112901
+label: 2026–27
+last day: 20270509
+source: Indiana DNR "Hunting & Trapping Seasons" table, April 2026 – March 2027 (www.in.gov/dnr/fish-and-wildlife/files/fw-hunting_trapping_seasons.pdf), read Nov 29, 2026. Spring 2027 turkey dates follow the DNR rule and are not yet confirmed.
+
+DEER | Deer, youth | 20260926-20260927 | Age 17 or younger, with an adult
+DEER | Deer, archery | 20261001-20270103
+DEER | Deer, firearms | 20261114-20261129 | Firearms licence: one antlered deer
+DEER | Deer, muzzleloader | 20261205-20261220
+DEER | Deer, reduction zones | 20260915-20270131 | Designated zones only
+TURKEY | Turkey, fall archery | 20261001-20261101, 20261205-20270103 | One bird of either sex each fall
+TURKEY | Turkey, fall firearms | 20261021-20261101 | Only in some counties: check the DNR
+TURKEY | Turkey, youth spring | 20270417-20270418 | Expected dates: confirm with the DNR
+TURKEY | Turkey, spring | 20270421-20270509 | Expected dates: confirm with the DNR
+SMALL_GAME | Squirrel (gray & fox) | 20260815-20270131 | 5 a day
+SMALL_GAME | Rabbit | 20261101-20270228 | 5 a day
+SMALL_GAME | Quail | 20261101-20270110 | South of I-74: 8 a day
+SMALL_GAME | Pheasant | 20261101-20261215 | Cocks only: 2 a day
+SMALL_GAME | Crow | 20260701-20260815, 20261213-20270301
+BIRDS | Teal | 20260905-20260913 | 6 a day
+BIRDS | Canada goose, early | 20260905-20260913
+BIRDS | Youth & veteran waterfowl days | 20261024-20261025 | Central Zone
+BIRDS | Ducks, coots & mergansers | 20261031-20261108, 20261121-20270110 | Central Zone; 6 ducks a day
+BIRDS | Canada geese, light geese & brant | 20261031-20261108, 20261121-20270214 | Central Zone; 5 Canada geese a day, 20 light geese
+BIRDS | White-fronted geese | 20261121-20270214 | 2 a day
+BIRDS | Mourning dove | 20260901-20261018, 20261101-20261129, 20261219-20261231 | 15 a day
+BIRDS | Woodcock | 20261015-20261128 | 3 a day; solid hunter orange
+BIRDS | Snipe | 20260901-20261216 | 8 a day
+BIRDS | Sora rail | 20260901-20261109 | 25 a day
+FURBEARERS | Coyote & striped skunk | 20261015-20270315
+FURBEARERS | Fox, hunting | 20261015-20270228 | Red and gray fox
+FURBEARERS | Fox, trapping | 20261015-20270131 | Red and gray fox
+FURBEARERS | Raccoon & opossum | 20261108-20270131
+FURBEARERS | Bobcat | 20261108-20270131 | 1 per season; open counties only; closes early at the state quota of 400
+FURBEARERS | Beaver | 20261115-20270315
+FURBEARERS | Mink, muskrat & weasel | 20261115-20270131
+FURBEARERS | River otter | 20261115-20270315 | Trapping only; 2 per season; closes early at the state quota of 750
+OTHER | Bullfrog & green frog | 20260615-20270430 | 25 a day
+OTHER | Snapping & softshell turtles | 20260701-20270331 | 4 a day; shell at least 12 inches
